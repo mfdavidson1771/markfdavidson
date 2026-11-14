@@ -283,11 +283,10 @@
         <h2>Serving Brentwood, Los Angeles</h2>
         <p>One-on-one walks within about a mile of San Vicente and Barrington.</p>
       </div>
-      <div id="area-map" class="area-map" role="img" aria-label="Map of the service area: about one mile around San Vicente Blvd and Barrington Ave, Brentwood"></div>
+      <div id="area-map" class="area-map" role="img" aria-label="Map of the dog-walking service area in Brentwood, Los Angeles"></div>
       <div class="streets">
         <span>San Vicente Blvd</span>
         <span>Barrington Ave</span>
-        <span>Brentwood Village</span>
       </div>
       <p class="area-note">Just outside the area? Ask, and I'll let you know if I can make it work.</p>
     </div>
@@ -473,14 +472,14 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-  // Service area map: 1-mile circle around San Vicente Blvd & Barrington Ave (no marker)
+  // Service area map: territory outline matching the Rover service area (no marker or pin)
   (function(){
     const el=document.getElementById("area-map"); if(!el || !window.L) return;
-    const center=[34.0573,-118.4645];
-    const map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView(center,14);
+    const territory=[[34.0613,-118.4690],[34.0570,-118.4499],[34.0381,-118.4528],[34.0391,-118.4748],[34.0511,-118.4774]];
+    const map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView([34.0497,-118.4636],14);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-    const circle=L.circle(center,{radius:1609,color:"#2E4636",weight:2,fillColor:"#4F6B57",fillOpacity:0.25}).addTo(map);
-    const fit=()=>{ map.invalidateSize(); map.fitBounds(circle.getBounds(),{padding:[20,20]}); };
+    const area=L.polygon(territory,{color:"#2E4636",weight:2,fillColor:"#4F6B57",fillOpacity:0.25,interactive:false}).addTo(map);
+    const fit=()=>{ map.invalidateSize(); map.fitBounds(area.getBounds(),{padding:[20,20]}); };
     fit(); window.addEventListener("load",fit);
     let t; window.addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(fit,200); });
   })();
