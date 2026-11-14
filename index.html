@@ -7,6 +7,7 @@
 <meta name="description" content="Private, one-on-one dog walks in Brentwood, Los Angeles. 30, 45 and 60 minute walks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -113,6 +114,9 @@
   #area{background:var(--green);color:var(--cream)}
   #area h2{color:var(--cream)}
   #area .section-head p{color:#C9D3C8}
+  .area-map{width:100%;height:400px;border:1px solid #6E8673;border-radius:4px;overflow:hidden;background:#25392C;margin-bottom:28px;z-index:0}
+  .area-note{text-align:center;color:#C9D3C8;font-size:.92rem;margin-top:22px}
+  @media (max-width:560px){.area-map{height:300px}}
   .streets{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
   .streets span{border:1px solid #6E8673;padding:8px 18px;font-size:.88rem;letter-spacing:.08em}
 
@@ -277,15 +281,15 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2>Serving Brentwood, Los Angeles</h2>
-        <p>Walks under the coral trees of San Vicente and through the quiet streets of Brentwood.</p>
+        <p>One-on-one walks within about a mile of San Vicente and Barrington.</p>
       </div>
+      <div id="area-map" class="area-map" role="img" aria-label="Map of the service area: about one mile around San Vicente Blvd and Barrington Ave, Brentwood"></div>
       <div class="streets">
         <span>San Vicente Blvd</span>
         <span>Barrington Ave</span>
         <span>Brentwood Village</span>
-        <span>Brentwood Park</span>
-        <span>Brentwood Glen</span>
       </div>
+      <p class="area-note">Just outside the area? Ask, and I'll let you know if I can make it work.</p>
     </div>
   </section>
 
@@ -467,6 +471,20 @@
     <p>If you have any questions about these Terms, you may contact Artist Arrow LLC at <a href="mailto:connect@artistarrow.com">connect@artistarrow.com</a> or at Artist Arrow LLC, 6450 Sunset Blvd #1188, Hollywood, CA 90028</p>
   </dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  // Service area map: 1-mile circle around San Vicente Blvd & Barrington Ave (no marker)
+  (function(){
+    const el=document.getElementById("area-map"); if(!el || !window.L) return;
+    const center=[34.0573,-118.4645];
+    const map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView(center,14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    const circle=L.circle(center,{radius:1609,color:"#2E4636",weight:2,fillColor:"#4F6B57",fillOpacity:0.25}).addTo(map);
+    const fit=()=>{ map.invalidateSize(); map.fitBounds(circle.getBounds(),{padding:[20,20]}); };
+    fit(); window.addEventListener("load",fit);
+    let t; window.addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(fit,200); });
+  })();
+</script>
 <script>
   // Legal dialogs: open from footer links or a #privacy-policy / #terms-of-service URL
   function openLegal(id){ const d=document.getElementById(id); if(d && d.showModal && !d.open){ d.showModal(); d.scrollTop=0; } }
