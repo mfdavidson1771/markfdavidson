@@ -287,6 +287,7 @@
       <div class="streets">
         <span>San Vicente Blvd</span>
         <span>Barrington Ave</span>
+        <span>Brentwood Village</span>
       </div>
       <p class="area-note">Just outside the area? Ask, and I'll let you know if I can make it work.</p>
     </div>
@@ -475,8 +476,8 @@
   // Service area map: territory outline matching the Rover service area (no marker or pin)
   (function(){
     const el=document.getElementById("area-map"); if(!el || !window.L) return;
-    const territory=[[34.0613,-118.4690],[34.0570,-118.4499],[34.0381,-118.4528],[34.0391,-118.4748],[34.0511,-118.4774]];
-    const map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView([34.0497,-118.4636],14);
+    const territory=[[34.0656,-118.4675],[34.0559,-118.4548],[34.0418,-118.4609],[34.0441,-118.4811],[34.0495,-118.4775],[34.0502,-118.4866],[34.0563,-118.4818],[34.0607,-118.4811]];
+    const map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView([34.0530,-118.4700],14);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     const area=L.polygon(territory,{color:"#2E4636",weight:2,fillColor:"#4F6B57",fillOpacity:0.25,interactive:false}).addTo(map);
     const fit=()=>{ map.invalidateSize(); map.fitBounds(area.getBounds(),{padding:[20,20]}); };
