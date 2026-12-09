@@ -27,7 +27,8 @@
   },
   "makesOffer": [
     {"@type": "Offer", "name": "Dog walking (30 minutes)", "price": "32", "priceCurrency": "USD"},
-    {"@type": "Offer", "name": "House sitting (overnight, per night)", "price": "63", "priceCurrency": "USD"}
+    {"@type": "Offer", "name": "House sitting (overnight, per night)", "price": "63", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Drop-in visit (about 30 minutes)", "price": "32", "priceCurrency": "USD"}
   ]
 }
 </script>
@@ -288,18 +289,23 @@
     <div class="wrap">
       <div class="section-head">
         <div class="rule"></div>
-        <h2>House Sitting</h2>
-        <p>Overnight care in your home, year-round. Your pets keep their routine while you’re away.</p>
+        <h2>House Sitting &amp; Drop-Ins</h2>
+        <p>Care in your own home, year-round: overnight stays or quick daytime visits. Your dog keeps to their routine while you're away.</p>
       </div>
-      <div class="rates" style="grid-template-columns:1fr;max-width:340px;margin:0 auto">
+      <div class="packages">
         <div class="rate featured">
           <h3>Overnight</h3>
           <div class="price"><span>$</span>63</div>
           <p>per night · one dog</p>
         </div>
+        <div class="rate">
+          <h3>Drop-In Visit</h3>
+          <div class="price"><span>$</span>32</div>
+          <p>per visit · about 30 minutes</p>
+        </div>
       </div>
       <div class="addons">
-        <h4>Add-ons</h4>
+        <h4>Overnight add-ons</h4>
         <ul>
           <li><span>Second dog, same household</span><span>+$39 / night</span></li>
           <li><span>Puppy</span><span>$70 / night</span></li>
@@ -421,6 +427,7 @@
               <option value="30-minute walk — $32" selected>30-minute walk — $32</option>
               <option value="60-minute walk — $50">60-minute walk — $50</option>
               <option value="House sitting (overnight) — $63/night">House sitting (overnight) — $63/night</option>
+              <option value="Drop-in visit — $32">Drop-in visit — $32</option>
               <option value="5-walk package — $125">5-walk package — $125</option>
               <option value="10-walk package — $230">10-walk package — $230</option>
             </select>
@@ -481,6 +488,7 @@
       <ul>
         <li>Dog walking <span>$32</span></li>
         <li>House sitting <span>$63/night</span></li>
+        <li>Drop-in visit <span>$32</span></li>
         <li>5-walk package <span>$125</span></li>
         <li>10-walk package <span>$230</span></li>
       </ul>
